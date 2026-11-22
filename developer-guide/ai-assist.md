@@ -10,7 +10,7 @@ AI Assist lets your own AI system work alongside your team in the Luluchat Inbox
 Luluchat does not write the drafts or summaries itself. It gives any AI provider one way to plug in, and shows the results to your team.
 
 {% hint style="info" %}
-This page introduces what AI Assist offers. The request and response details live in one place only, our [Postman documentation](https://documenter.getpostman.com/view/985588/2s9YJW4RAc#3d2f3eb6-d774-4688-8ad2-3761c4a38147), so they are always up to date.
+This page introduces what AI Assist offers. The request and response details live in one place only, our Postman documentation, so they are always up to date: [Post AI Event](https://documenter.getpostman.com/view/985588/2s9YJW4RAc#3d2f3eb6-d774-4688-8ad2-3761c4a38147) for what your AI sends to Luluchat, and the [AI Event Catalog](https://documenter.getpostman.com/view/985588/2sBXiqE99Z#cd72e2f0-26ba-4c6e-b06f-6949ff4811f5) for the events Luluchat sends to your AI.
 {% endhint %}
 
 ## When to use it?
@@ -57,7 +57,7 @@ AI Assist is built on two things you may already use:
 | Direction | What it is for | Built on |
 | --- | --- | --- |
 | Your AI → Luluchat | Posting a draft or a summary, withdrawing a draft, or reporting that a summary could not be written | The [Open API](open-api.md), with an access token |
-| Luluchat → your AI | Asking for a summary, and telling your AI what happened to each draft (approved, edited, rejected or replaced) | [Event Webhooks](event-webhooks.md), with the `ai-event.all` event |
+| Luluchat → your AI | Asking for a summary, and telling your AI what happened to each draft (approved, edited, rejected or replaced) | [Event Webhooks](event-webhooks.md), with the `ai-event.all` event. See the [AI Event Catalog](https://documenter.getpostman.com/view/985588/2sBXiqE99Z#cd72e2f0-26ba-4c6e-b06f-6949ff4811f5). |
 
 Your AI does not need both. It can post drafts and summaries with only an access token. The event webhook is needed for the **Generate summary** button, and to learn what agents did with each draft.
 
@@ -81,7 +81,7 @@ Register an event webhook for `ai-event.all`, the same way as any other event. S
 {% step %}
 #### Build against the Postman documentation
 
-Follow the [AI Assist section of the Postman documentation](https://documenter.getpostman.com/view/985588/2s9YJW4RAc#3d2f3eb6-d774-4688-8ad2-3761c4a38147) for the requests your AI sends, what it receives, and sample payloads.
+Follow [Post AI Event](https://documenter.getpostman.com/view/985588/2s9YJW4RAc#3d2f3eb6-d774-4688-8ad2-3761c4a38147) in the Postman documentation for what your AI sends, and the [AI Event Catalog](https://documenter.getpostman.com/view/985588/2sBXiqE99Z#cd72e2f0-26ba-4c6e-b06f-6949ff4811f5) for what it receives.
 {% endstep %}
 
 {% step %}
