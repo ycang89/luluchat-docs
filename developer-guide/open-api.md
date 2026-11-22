@@ -66,6 +66,7 @@ A token can only call the endpoints its scopes allow. Tick these options in the 
 | [Get Contact](#get-contact) | **All Open API scopes** > **Contact** > **Read Only** | `api:contact:read` |
 | [Assign a Contact](#assign-a-contact) / [Unassign a Contact](#unassign-a-contact) | **All Open API scopes** > **Contact** > **Read / Write** | `api:contact:write` |
 | [Event Webhooks](event-webhooks.md) | **All Event Webhook Scopes** | `api:event-webhook:*` |
+| [AI Assist](ai-assist.md) (post AI drafts and summaries) | **All Open API scopes** > **AI Draft & Summary** | `api:ai:*` |
 
 {% hint style="warning" %}
 **Tick the group, not only "Read / Write".** A scope only allows what it names: **Read / Write** (`...:write`) lets you register and remove event webhooks, but **not** list them, which needs **Read Only** (`...:read`). Ticking the group (e.g. **All Event Webhook Scopes**) includes both.

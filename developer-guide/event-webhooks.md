@@ -19,6 +19,7 @@ Event Webhooks send data **out of** Luluchat. To start a message flow **from** y
 | `contact.tag-updated` | Tags are added to or removed from a contact |
 | `contact.list-updated` | A contact is added to or removed from a custom list (inbox tab) |
 | `message.all` | A contact sends a message, your team sends one, or an Open API send fails. Works on WhatsApp, WhatsApp Cloud (WABA), Messenger and Instagram channels. See [Message events](#message-events). |
+| `ai-event.all` | An agent asks for an AI summary, or an AI draft is approved, edited, rejected or replaced. See [AI Assist](ai-assist.md). |
 
 ## Availability by plan
 

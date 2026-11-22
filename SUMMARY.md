@@ -161,6 +161,7 @@
 * [Webhook Action](developer-guide/webhook-action.md)
 * [Open API](developer-guide/open-api.md)
 * [Event Webhooks](developer-guide/event-webhooks.md)
+* [AI Assist](developer-guide/ai-assist.md)
 
 ## MCP
 
