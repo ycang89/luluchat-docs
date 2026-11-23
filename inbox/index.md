@@ -86,6 +86,8 @@ When the conversation is finished, click **Close** in the conversation header. S
 * **Calls tab.** On WhatsApp channels, the **Calls** tab lists your WhatsApp calls. See [Calls](calls.md).
 * **Incognito** and **Sound** settings are saved per browser. See [Incognito Mode](incognito-mode.md) and [Sound Settings](sound-settings.md).
 * **Load More** at the bottom of the chat list loads older chats.
+* **Activity updates are grouped.** When 3 or more activity lines in a row (for example "Automation assigned this chat to …" or a conversation charge) sit between messages, they fold into one **N activity updates** line, with the dates when it covers several days. Click it to see each update, and click **Hide activity updates** to fold them again. Updates that show an error always stay visible.
+* **Jump to the latest message.** When you scroll up in a chat, a round arrow button appears at the bottom right of the conversation. Click it to go straight back to the newest message. A number on the button shows how many new customer messages arrived while you were scrolled up.
 
 ## Common issues & solutions
 
