@@ -32,23 +32,9 @@ In **Automations** > **Message Flows**, open the flow and click **Edit Flow**. C
 * **Dataset** (required): The Meta dataset that receives the event, shown as name and ID. A new action picks the channel's first dataset for you. If a dataset you just created in Meta is missing, click the reload button (**Reload datasets from Meta**) next to the field.
 * **No dataset yet?** If the channel has no dataset on Meta, the window only shows a **Dataset name** box and **Create Dataset**, so you set this up first. The name is filled in as the platform and your channel name, e.g. `WhatsApp - Kopi Corner`. Change it if you like, then click **Create Dataset**. Luluchat creates the dataset on Meta, selects it, and shows the rest of the settings.
 * **Event** (required): The event to send. A new action starts on **Purchase**. The list is grouped into **Sales**, **Leads**, **Order updates** and **Feedback**, with a short hint under each event to help you pick. Events that need extra data say so, e.g. **Purchase (requires value, currency)**. See [Which event should I use?](#which-event-should-i-use) below.
+* **Test event code (optional)**: Only for testing. Paste the code from Meta Events Manager > **Test Events**, e.g. `TEST12345`. Events sent with a code only appear under Test Events and are not used for ads, so clear it when you finish testing.
 
 <figure><img src="../../../.gitbook/assets/flow-capi-dataset-event.png" alt="Send Conversions API Event window with Dataset Messenger - Kopi Corner (880123456789012) selected and the Event list open under the Sales group, showing Purchase (requires value, currency) with the hint Payment confirmed. The strongest signal for Meta ads., then InitiateCheckout and AddToCart with their hints"><figcaption><p>A new action starts on the first dataset and Purchase. Each event has a hint to help you choose.</p></figcaption></figure>
-{% endstep %}
-
-{% step %}
-#### Fill in Customer Information
-
-Meta uses these details to match the event to a person. **Email** or **Phone Number** is required. The other fields help Meta find more matches.
-
-| Field | Default | Tip |
-| --- | --- | --- |
-| **Email** | empty | Use a custom attribute that holds the email, e.g. `{{email}}` |
-| **Phone Number** | `{{Contact No}}` | Keep the default for WhatsApp contacts |
-| **Name** | `{{Full Name}}` | Keep the default |
-| **City**, **State**, **Zip Code**, **Country** | empty | Type a value or use a custom attribute |
-
-Click **{{}}** inside a field to insert contact details or custom attributes.
 {% endstep %}
 
 {% step %}
@@ -66,15 +52,15 @@ Custom data describes the conversion, such as the order value. Click **Add Param
 | List | `content_ids` | Type a value and press Enter for each item |
 | Item list | `contents` | Click **Add Item**, then fill in each item |
 
-Parameters that the event needs are added for you, marked with `*`, and can't be removed.
+Parameters that the event needs are added for you, marked with `*`, and can't be removed. Click **{{}}** inside a value box to insert contact details or custom attributes.
 
-<figure><img src="../../../.gitbook/assets/flow-capi-form.png" alt="Send Conversions API Event window for a Purchase: Customer Information with Email {{email}}, Phone Number {{Contact No}}, Name {{Full Name}}, City Kuala Lumpur and Country MY; Custom Data with value 1250.00, currency MYR and content_ids CAT-50PAX and PASTRY-SET"><figcaption><p>A Purchase event with customer details and custom data</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/flow-capi-form.png" alt="Send Conversions API Event window for a Purchase: Dataset WhatsApp - Kopi Corner (880123456789012), Event Purchase (requires value, currency), an empty Test event code (optional) box, and Custom Data with value 1250.00 and currency MYR"><figcaption><p>A Purchase event with its custom data</p></figcaption></figure>
 {% endstep %}
 
 {% step %}
 #### Save and publish
 
-Click **Save**. The card turns green and shows the event, the dataset and the custom data being sent, e.g. "Send **Purchase** to **Kopi Corner WhatsApp**". Click **Publish Flow**.
+Click **Save**. The card turns green and shows the event, the dataset and the custom data being sent, e.g. "Send **Purchase** to **Kopi Corner WhatsApp**". If a test event code is set, the card also shows "Test event code: TEST12345". Click **Publish Flow**.
 
 <figure><img src="../../../.gitbook/assets/flow-capi-saved.png" alt="Action step Report Purchase to Meta with the Send Conversions API Event card reading Send Purchase to Kopi Corner WhatsApp, Custom data: value, currency, content_ids, shown in the side panel and on the canvas after a Payment Thanks message"><figcaption><p>The saved action</p></figcaption></figure>
 {% endstep %}
@@ -104,7 +90,7 @@ Send the event at the moment the action happens in your flow, once per real acti
 
 ## What happens after it triggers?
 
-* Luluchat sends the event to the selected dataset for the current contact. Placeholders are filled in with the contact's details.
+* Luluchat sends the event to the selected dataset for the current contact. Meta matches the event to that contact automatically, so you don't enter any customer details. Placeholders in Custom Data are filled in with the contact's details.
 * The event appears in Meta Events Manager and Ads Manager.
 * The flow continues to the next step.
 
@@ -122,18 +108,16 @@ Send the event at the moment the action happens in your flow, once per real acti
 
 * **I can't find the button**: The action is temporarily hidden. See the note at the top of this page.
 * **"Please select a dataset."** or **"Please select an event."**: Choose both before you click **Save**.
-* **"Email or phone number is required."**: Fill in **Email** or **Phone Number**. Keep `{{Contact No}}` in **Phone Number** for WhatsApp contacts.
 * **"Purchase requires: value, currency"**: Add the missing Custom Data parameters and give them values.
-* **The card says "Please provide the customer's email or phone number."**: Open the action and fill in **Email** or **Phone Number**.
 * **I only see Create Dataset**: The channel has no dataset on Meta yet. Click **Create Dataset** to make one. If you created one in Meta Events Manager instead, click the reload button next to it.
 * **"Your access token does not have permission to manage conversion events"**: Reconnect the channel to grant Luluchat the permission, then try **Create Dataset** again.
-* **Events don't appear in Ads Manager**: The contact didn't come from a Click-to-WhatsApp ad in the last 7 days (WABA), or the conversation is older than 7 days.
+* **Events don't appear in Ads Manager**: The contact didn't come from a Click-to-WhatsApp ad in the last 7 days (WABA), or the conversation is older than 7 days. Also check that **Test event code (optional)** is empty: events sent with a code only show under Test Events.
 
 ## Best practice 💡
 
 * Send **Purchase** with an accurate `value` and `currency`. It gives Meta the strongest signal.
 * Already use a dataset for your website or another channel? Connect it to this channel's account in Meta Business settings and click the reload button, instead of creating a new one. One shared dataset gives Meta more data to learn from.
-* Fill in as many Customer Information fields as you have data for, to raise Meta's match rate.
+* Use **Test event code (optional)** to check a new flow in Events Manager first, then clear it before you rely on the events for ads.
 * Place the action in flows that run soon after the customer chats with you, such as right after payment is confirmed.
 
 ## Related Documentation
