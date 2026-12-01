@@ -170,6 +170,7 @@
 * [Connect with an Access Token](mcp/connect.md)
 * [Available Tools](mcp/tools/index.md)
   * [Contact Management](mcp/tools/contact-management.md)
+  * [Messaging](mcp/tools/messaging.md)
   * [Inbox Tabs](mcp/tools/inbox-tabs.md)
   * [Workspace Management](mcp/tools/workspace-management.md)
   * [Deal](mcp/tools/deal.md)

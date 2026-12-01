@@ -1,33 +1,14 @@
 # Contact Management
 
-Tools for reading and updating contacts: conversations, internal notes, tags, assignee, collaborators, subscription status and custom attributes.
+Tools for reading and updating contacts: internal notes, tags, assignee, collaborators, subscription status and custom attributes.
 
 {% hint style="info" %}
 `channel_uuid` and `contact_number` are explained in [Common parameters](index.md#common-parameters).
 {% endhint %}
 
-## Conversations & Notes
+To read a contact's messages, see [Messaging](messaging.md).
 
-### get\_chat\_messages
-
-**Read** · Read the actual WhatsApp messages exchanged with a contact. Returns the most recent page of the conversation, ordered oldest-first so it reads like a transcript.
-
-**Example prompt:** *"What did +60123456789 say about the refund?"*
-
-| Parameter | Required | Description |
-| --- | --- | --- |
-| `channel_uuid` | Yes | Channel UUID |
-| `contact_number` | Yes | Contact number, or a group ID ending in `@g.us` |
-| `limit` | No | Messages per page, 1–100 (default 30) |
-| `before_id` | No | Get messages older than this message ID (to page back through history) |
-| `after_id` | No | Get messages newer than this message ID |
-| `from` / `to` | No | Only messages between these dates (`YYYY-MM-DD`, team timezone) |
-| `sent_by` | No | `contact`, `team` or `all` (default) |
-| `search` | No | Text search, 2–100 characters |
-
-{% hint style="warning" %}
-`search` only covers the **last 4 months** and returns at most about 100 of the newest matches. To read older history, page back with `before_id`. Internal notes are **not** included. Use `get_contact_notes` for those.
-{% endhint %}
+## Notes
 
 ### get\_contact\_notes
 

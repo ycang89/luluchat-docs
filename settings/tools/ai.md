@@ -45,9 +45,11 @@ Under **Authentication**, copy the **MCP Server URL** (`https://mcp.luluchat.io/
 {% step %}
 #### Choose Tool Permissions
 
-Under **Tool Permissions**, turn each tool on or off. Tools are grouped by feature (Contact Management, Inbox Tabs, Workspace Management, Deal, Ticketing, Forms and Booking). Use **Turn On All** or **Turn Off All** for quick changes, then click **Save**. See [Available Tools](../../mcp/tools/index.md) for what each tool does.
+Under **Tool Permissions**, turn each tool on or off. Tools are grouped by feature (Contact Management, Messaging, Inbox Tabs, Workspace Management, Deal, Ticketing, Forms and Booking). Use **Turn On All** or **Turn Off All** for quick changes, then click **Save**. See [Available Tools](../../mcp/tools/index.md) for what each tool does.
 
-<figure><img src="../../.gitbook/assets/settings-mcp-tool-permissions.png" alt="Tool Permissions with Turn On All and Turn Off All links and a switch for each tool"><figcaption><p>Tool Permissions</p></figcaption></figure>
+Under each tool is an example prompt that makes the AI use it, e.g. *"Tag Aina as VIP"* for `add_tag_to_contact`. Click the copy icon next to it, paste it into your AI app and change the names to your own.
+
+<figure><img src="../../.gitbook/assets/settings-mcp-tool-permissions.png" alt="Tool Permissions with Turn On All and Turn Off All links, and a switch for each tool with a copyable example prompt under its name"><figcaption><p>Tool Permissions</p></figcaption></figure>
 {% endstep %}
 {% endstepper %}
 
@@ -74,6 +76,7 @@ Only use **Reset** if you think your Client ID or Client Secret was leaked. To r
 * **The Authentication section is missing**: Turn **Enable MCP for AI** on. It only shows while MCP is on.
 * **I lost the Client Secret**: Click **Regenerate**, copy the new secret, and update it in your AI app.
 * **The AI app says a tool is not available**: That tool is turned off. Turn it on under **Tool Permissions** and click **Save**.
+* **The AI didn't use the tool I expected**: Copy the example prompt under that tool and try it. Naming the contact and the thing you want ("Aina's Website Redesign deal") helps the AI pick the right tool.
 * **All access tokens stopped working**: Someone clicked **Reset** on the Client ID. Create new access tokens and reconnect your OAuth apps.
 
 ## Best practice 💡

@@ -1,6 +1,6 @@
 # Available Tools
 
-The Luluchat MCP Server provides the tools below. They are grouped the same way as the **Tool Permissions** list in `Settings` > `Tools` > `MCP`, so you can quickly find a tool and turn it on or off.
+The Luluchat MCP Server provides the tools below. They are grouped the same way as the **Tool Permissions** list in `Settings` > `Tools` > `MCP`, so you can quickly find a tool and turn it on or off. Each tool in that list also shows an example prompt you can copy.
 
 {% hint style="info" %}
 You don't need to call these tools yourself. Just ask your AI assistant in plain language, e.g. *"Create a support ticket for +60123456789 about a failed payment"*, and it picks the right tools.
@@ -8,7 +8,7 @@ You don't need to call these tools yourself. Just ask your AI assistant in plain
 
 ## Tool groups
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>Contact Management</strong></td><td>Contacts, chat messages, notes, tags, assignee, collaborators, subscription and custom attributes</td><td><a href="contact-management.md">contact-management.md</a></td></tr><tr><td><strong>Inbox Tabs</strong></td><td>List inbox tabs and add or remove contacts from custom tabs</td><td><a href="inbox-tabs.md">inbox-tabs.md</a></td></tr><tr><td><strong>Workspace Management</strong></td><td>List your channels and team members</td><td><a href="workspace-management.md">workspace-management.md</a></td></tr><tr><td><strong>Deal</strong></td><td>Pipelines, stages and deal cards</td><td><a href="deal.md">deal.md</a></td></tr><tr><td><strong>Ticketing</strong></td><td>Pipelines, stages, tickets and ticket comments</td><td><a href="ticketing.md">ticketing.md</a></td></tr><tr><td><strong>Forms</strong></td><td>List forms and create personalised form links</td><td><a href="forms.md">forms.md</a></td></tr><tr><td><strong>Booking</strong></td><td>Calendars and appointments</td><td><a href="booking.md">booking.md</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>Contact Management</strong></td><td>Contacts, notes, tags, assignee, collaborators, subscription and custom attributes</td><td><a href="contact-management.md">contact-management.md</a></td></tr><tr><td><strong>Messaging</strong></td><td>Find chats, read messages, and draft replies or summaries for your team</td><td><a href="messaging.md">messaging.md</a></td></tr><tr><td><strong>Inbox Tabs</strong></td><td>List inbox tabs and add or remove contacts from custom tabs</td><td><a href="inbox-tabs.md">inbox-tabs.md</a></td></tr><tr><td><strong>Workspace Management</strong></td><td>List your channels and team members</td><td><a href="workspace-management.md">workspace-management.md</a></td></tr><tr><td><strong>Deal</strong></td><td>Pipelines, stages and deal cards</td><td><a href="deal.md">deal.md</a></td></tr><tr><td><strong>Ticketing</strong></td><td>Pipelines, stages, tickets and ticket comments</td><td><a href="ticketing.md">ticketing.md</a></td></tr><tr><td><strong>Forms</strong></td><td>List forms and create personalised form links</td><td><a href="forms.md">forms.md</a></td></tr><tr><td><strong>Booking</strong></td><td>Calendars and appointments</td><td><a href="booking.md">booking.md</a></td></tr></tbody></table>
 
 ## All tools at a glance
 
@@ -18,7 +18,6 @@ You don't need to call these tools yourself. Just ask your AI assistant in plain
 
 | Tool | Type | What it does |
 | --- | --- | --- |
-| [`get_chat_messages`](contact-management.md#get_chat_messages) | Read | Read WhatsApp messages exchanged with a contact |
 | [`get_contact`](contact-management.md#get_contact) | Read | Get a contact's details, tags, attributes, assignee and collaborators |
 | [`add_note_to_contact`](contact-management.md#add_note_to_contact) | Write | Add an internal, staff-only note |
 | [`get_contact_notes`](contact-management.md#get_contact_notes) | Read | Read a contact's internal notes |
@@ -32,6 +31,15 @@ You don't need to call these tools yourself. Just ask your AI assistant in plain
 | [`get_attributes`](contact-management.md#get_attributes) | Read | List all custom attributes |
 | [`assign_attribute_to_contact`](contact-management.md#assign_attribute_to_contact) | Write | Set a custom attribute value |
 | [`remove_attribute_from_contact`](contact-management.md#remove_attribute_from_contact) | Write | Clear a custom attribute value |
+
+### Messaging
+
+| Tool | Type | What it does |
+| --- | --- | --- |
+| [`list_chatrooms`](messaging.md#list_chatrooms) | Read | List a channel's chats, filtered by name, assignee, tag or date |
+| [`get_chat_messages`](messaging.md#get_chat_messages) | Read | Read the messages exchanged with a contact |
+| [`create_ai_draft`](messaging.md#create_ai_draft) | Write | Propose a reply that an agent approves, edits or rejects |
+| [`create_ai_summary`](messaging.md#create_ai_summary) | Write | Save a team-only summary of a conversation |
 
 ### Inbox Tabs
 
