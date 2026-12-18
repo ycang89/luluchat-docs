@@ -96,10 +96,6 @@ These are the buttons in the Actions step, in the order the app shows them.
 
 <figure><img src="../../.gitbook/assets/flow-actions-node.png" alt="Tag &#x26; Route Lead step on the canvas listing its actions, with a clock icon at the top-left corner and a Next Step connector at the bottom"><figcaption><p>The step on the canvas lists every action</p></figcaption></figure>
 
-{% hint style="info" %}
-**Send Conversions API Event** is temporarily unavailable: its button is hidden in the Actions step for now. Existing flows that already use it still show the block. See [Send Conversions API Event](actions/send-conversions-api-event.md).
-{% endhint %}
-
 ### Remove Assignee
 
 Removes the assignee from the contact. Click the block and choose **All assignees**, or one team member, in the **Assignee** window ("Select All assignees or one assignee to remove"). Click **OK**. The block shows "Will remove assignee from the contact."

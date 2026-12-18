@@ -1,9 +1,5 @@
 # Send Conversions API Event
 
-{% hint style="warning" %}
-**Temporarily unavailable**: The **Send Conversions API Event** button is currently hidden from the Action step, so you can't add this action to a flow right now. Actions that were added earlier still show in your flows and can still be opened and edited.
-{% endhint %}
-
 ## What is Send Conversions API Event?
 
 **Send Conversions API Event** is an action that reports a conversion, such as a **Purchase**, for the current contact to Meta through the Meta Conversions API (CAPI). The event is sent to a Meta dataset and shows up in Meta Events Manager and Ads Manager. This helps you see which ads turned into sales, and lets Meta optimise your campaigns on real results.
@@ -106,7 +102,6 @@ Send the event at the moment the action happens in your flow, once per real acti
 
 ## Common issues & solutions
 
-* **I can't find the button**: The action is temporarily hidden. See the note at the top of this page.
 * **"Please select a dataset."** or **"Please select an event."**: Choose both before you click **Save**.
 * **"Purchase requires: value, currency"**: Add the missing Custom Data parameters and give them values.
 * **I only see Create Dataset**: The channel has no dataset on Meta yet. Click **Create Dataset** to make one. If you created one in Meta Events Manager instead, click the reload button next to it.
