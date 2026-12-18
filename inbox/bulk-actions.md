@@ -7,6 +7,7 @@
 * **Mark as read** / **Mark as unread**
 * **Mute** / **Unmute** (WhatsApp Personal channels only)
 * **Archive** / **Unarchive**
+* **Opt in** / **Opt out** (change whether the contacts receive your broadcasts)
 * **Close conversation**
 
 To change a single chat, you can also use the row menu described in [Conversation Controls](conversation-controls.md).
@@ -16,6 +17,7 @@ To change a single chat, you can also use the row menu described in [Conversatio
 * **Clearing a backlog**: Mark many old chats as read in one go.
 * **Tidying up**: Archive or close finished chats after a campaign or event.
 * **Quieting groups**: Mute several noisy group chats together.
+* **Stopping broadcasts for a group of contacts**: Filter by tag, select all, then **Opt out** so those contacts no longer receive broadcasts.
 
 ## How to use it (Step by Step)
 
@@ -50,6 +52,7 @@ Click the **Select action** dropdown in the bar and choose one of:
 * **Mark as unread**
 * **Archive**
 * **Unarchive**
+* **Opt in** / **Opt out**
 * **Close conversation**
 
 <figure><img src="../.gitbook/assets/inbox-bulk.png" alt="Bulk Change mode with two chats selected and the Select action menu open"><figcaption><p>Choosing a bulk action</p></figcaption></figure>
@@ -76,6 +79,9 @@ Click the green tick (**Confirm**) to apply the action. Click the red cross (**C
 * **Mute** in Bulk Change always mutes for **8 hours**. To mute for **1 Week** or **Always**, use the chat row menu (see [Conversation Controls](conversation-controls.md)).
 * **Mute and Unmute** are only offered on WhatsApp Personal channels.
 * **Close conversation** needs a saved contact. Chats without a contact record are skipped, and you see a warning such as "1 conversation(s) were skipped because contact\_id is missing."
+* **Opt in** and **Opt out** change the **Opt-In Status** of each selected contact, the same switch you see in the contact info panel. Opted-out contacts stop receiving broadcasts. Opting a contact back in only changes the status: it does not restart any message flow.
+* **Opt in** and **Opt out** skip group chats. You see a warning such as "2 group chat(s) were skipped because groups cannot be opted in or out."
+* **Opt in** and **Opt out** are only shown to users who are allowed to edit contacts.
 * **Archive limit**: On WhatsApp Personal channels you can archive or unarchive up to **500** chats at a time.
 * **Bulk Change is available on WhatsApp channels** (WhatsApp Personal and WhatsApp Cloud). The Bulk Change icon is not shown for Messenger or Instagram channels.
 * While Bulk Change mode is on, clicking a chat selects it instead of opening it.
@@ -87,6 +93,7 @@ Click the green tick (**Confirm**) to apply the action. Click the red cross (**C
 * **"Please select at least one conversation."**: Tick at least one chat.
 * **Changes don't show right away**: Wait a few seconds. If the list shows **Chat List Updated**, click **Reload**.
 * **Some chats were skipped on Close conversation**: Those chats have no saved contact. Open the chat and close it from the conversation header instead (see [Close Conversation](close-conversation.md)).
+* **I can't see Opt in or Opt out**: Your role is not allowed to edit contacts. Ask an admin to update your permissions.
 * **Archive fails for a large selection**: Select 500 chats or fewer and try again.
 
 ## Best practice 💡
