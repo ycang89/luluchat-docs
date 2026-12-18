@@ -14,7 +14,7 @@ The tab is made up of these sections. Click a section's title to collapse or exp
 | **Tags** | Labels for grouping and filtering contacts. |
 | **Deals** | Deals linked to this contact. Only shown if you have access to Deals. See [Deals](deals.md). |
 | **Profile** | Name, display name, contact number, opt-in status and remarks. |
-| **Group Participants** | Members of a WhatsApp group. Only shown for group conversations. |
+| **Members** | Members of a WhatsApp group, headed by the member count (for example **35 members**). Only shown for group conversations. |
 | **Custom Attributes** | Extra fields such as VIP tier or order ID. |
 
 <figure><img src="../../.gitbook/assets/inbox-contact-profile.png" alt="Profile tab with Assignee, Collaborator, Tags, Deals, Profile and Custom Attributes"><figcaption><p>Profile tab</p></figcaption></figure>
@@ -92,7 +92,7 @@ The **Profile** section shows:
 * **Opt-In Status**: Switch between **Opted In** and **Opted Out**.
 * **Remarks**: Free-text notes about the contact. Click outside the box to save.
 
-Group conversations don't show the contact number or opt-in status. They show a **Group Participants** section with each member's name and number instead.
+Group conversations don't show the contact number or opt-in status. They show a members section instead, headed by the member count (for example **35 members**), with each member's name and number. Click a member to open your one-to-one chat with them; if you have never chatted with them, a new chat is started.
 
 <figure><img src="../../.gitbook/assets/inbox-contact-profile-details.png" alt="Profile section with WhatsApp Name, Display Name, Contact Number, Opt-In Status and Remarks"><figcaption><p>Profile section</p></figcaption></figure>
 {% endstep %}
