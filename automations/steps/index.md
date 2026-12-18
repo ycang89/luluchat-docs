@@ -30,7 +30,7 @@ Go to **Automations** > **Message Flows**, open a flow, and click **Edit Flow**.
 
 Click the **Starting Step** and add one or more triggers, such as **Keyword** or **WhatsApp Link**. See [Trigger](trigger.md).
 
-<figure><img src="../../.gitbook/assets/flow-trigger-buttons.png" alt="Trigger buttons: Keyword, WhatsApp Link, App Event, Webhook, Meta Ad, Deal Stage, Booking Event and Mention"><figcaption><p>Trigger types you can add</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/flow-trigger-buttons.png" alt="Trigger buttons: Keyword, WhatsApp Link, App Event, Webhook, Meta Ad, Deal Stage, Ticket Stage, Booking Event and Mention"><figcaption><p>Trigger types you can add</p></figcaption></figure>
 {% endstep %}
 
 {% step %}
@@ -60,7 +60,7 @@ Click **Publish Flow**. Triggers only work after you publish.
   <tbody>
     <tr>
       <td><strong>Trigger (Starting Step)</strong></td>
-      <td>Choose when the flow starts: Keyword, WhatsApp Link, App Event, Webhook, Meta Ad, Deal Stage, Booking Event or Mention</td>
+      <td>Choose when the flow starts: Keyword, WhatsApp Link, App Event, Webhook, Meta Ad, Deal Stage, Ticket Stage, Booking Event or Mention</td>
       <td><a href="./trigger.md">./trigger.md</a></td>
       <td></td>
     </tr>

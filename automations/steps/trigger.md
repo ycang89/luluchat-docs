@@ -20,6 +20,7 @@ The flow starts when one of its triggers fires:
 | **Webhook** | Your own system sends a request to the flow's webhook URL |
 | **Meta Ad** | A customer messages you from a specific Meta (Facebook or Instagram) ad or post |
 | **Deal Stage** | A deal is moved into one of the stages you chose |
+| **Ticket Stage** | A ticket is moved into one of the stages you chose |
 | **Booking Event** | A booking event happens, such as a booking being confirmed |
 | **Mention** | Someone mentions your number in a WhatsApp group |
 
@@ -47,10 +48,11 @@ Click a trigger button to add it:
 * **Webhook**
 * **Meta Ad**
 * **Deal Stage** (only when the Deals module is enabled)
+* **Ticket Stage** (only when the Tickets module is enabled)
 * **Booking Event** (only when the Bookings module is enabled)
 * **Mention** (only on WhatsApp channels)
 
-<figure><img src="../../.gitbook/assets/flow-trigger-buttons.png" alt="Trigger buttons: Keyword, WhatsApp Link, App Event, Webhook, Meta Ad, Deal Stage, Booking Event and Mention"><figcaption><p>Trigger buttons</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/flow-trigger-buttons.png" alt="Trigger buttons: Keyword, WhatsApp Link, App Event, Webhook, Meta Ad, Deal Stage, Ticket Stage, Booking Event and Mention"><figcaption><p>Trigger buttons</p></figcaption></figure>
 
 A new card appears under **When this happens**. A card is red until it is set up.
 
@@ -105,7 +107,7 @@ The Starting Step's **The First Step** dot links to the step that runs first. Ma
 
 * Keywords are not case-sensitive. "Menu" and "menu" are treated the same.
 * Punctuation counts. With **is**, "menu?" does not match the keyword "menu".
-* Keyword triggers only work in one-to-one chats, not in groups. For groups, use the [Mention trigger](#8-mention-trigger).
+* Keyword triggers only work in one-to-one chats, not in groups. For groups, use the [Mention trigger](#9-mention-trigger).
 * If your keyword contains full-width punctuation (often typed with a Chinese keyboard) or an invisible character copied from a chat app, the app shows a yellow warning. Retype the keyword to fix it.
 * You can see all keywords across your flows on the [Keywords](../keywords.md) page.
 
@@ -263,7 +265,44 @@ Once saved, the card summarises the trigger:
 
 ***
 
-### 7. Booking Event Trigger
+### 7. Ticket Stage Trigger
+
+**What it does**: Starts the flow for the ticket's contact when a ticket is moved into one of the stages you choose.
+
+**How to configure**:
+
+1. Click **Ticket Stage** in the Starting Step panel, then click the new **Ticket Stage Changed** card.
+2. Select a **Ticket Pipeline**.
+3. Select one or more **Ticket Stages** from that pipeline.
+4. Click **Save**, then publish the flow.
+
+<figure><img src="../../.gitbook/assets/flow-trigger-ticket-stage.png" alt="Ticket Stage Changed window with Ticket Pipeline Support Tickets and Ticket Stages Waiting on Customer and Resolved"><figcaption><p>Ticket Stage settings</p></figcaption></figure>
+
+Once saved, the card summarises the trigger:
+
+<figure><img src="../../.gitbook/assets/flow-trigger-ticket-stage-card.png" alt="Ticket Stage Changed card: When a ticket in Support Tickets moves to Waiting on Customer, Resolved"><figcaption><p>A configured Ticket Stage trigger</p></figcaption></figure>
+
+**When to use it**:
+
+* **Status updates**: Tell the customer their repair is *In Progress* without an agent typing it.
+* **Waiting on the customer**: Ask for the missing photo or receipt when a ticket moves to *Waiting on Customer*.
+* **After it's resolved**: Send a thank-you and ask for a rating when a ticket reaches *Resolved*.
+
+**Important behavior to know**:
+
+* Only available when the **Tickets** module is enabled for your team.
+* **One Ticket Stage trigger per flow**. To react to more stages, select them all in the same trigger. A flow can have one Deal Stage trigger and one Ticket Stage trigger together.
+* The ticket must be linked to a contact. The flow is sent to that contact on the channel the ticket belongs to.
+* Changing the pipeline clears the selected stages, because stages belong to one pipeline.
+* If the pipeline or a stage is deleted later, publishing the flow fails until you select a current one.
+
+{% hint style="warning" %}
+The flow can start again whenever a ticket of that contact in a selected stage is updated, not only at the moment it enters the stage. Don't add an [Add to Ticket Stage](../logics/actions/add-ticket-stage.md) action that puts a ticket into a stage the same flow is watching, or the flow will keep starting itself.
+{% endhint %}
+
+***
+
+### 8. Booking Event Trigger
 
 **What it does**: Starts the flow for the booking's contact when a booking event happens on the calendars you choose.
 
@@ -301,7 +340,7 @@ Once saved, the card summarises the trigger:
 
 ***
 
-### 8. Mention Trigger
+### 9. Mention Trigger
 
 **What it does**: Starts the flow in a WhatsApp group when someone mentions your number (or replies to one of its messages). You can add keywords so it only starts for certain messages.
 
@@ -346,12 +385,16 @@ Once saved, the card summarises the trigger:
 * **"In Starting Step, the Meta Ad Trigger is missing the source ID."**: Open the **Meta Ad** card and paste the ad or post ID.
 * **"You can only have one Webhook per Flow."**: The flow already has a Webhook trigger. Use the existing one.
 * **"You can only have one Deal Stage trigger per Flow."**: Keep one Deal Stage trigger and select all the stages you need in it.
+* **"You can only have one Ticket Stage trigger per Flow."**: Keep one Ticket Stage trigger and select all the stages you need in it.
 * **"shopify event: order-paid is already registered in other automation flow."** (the event name changes): Another flow already uses this Shopify event. Remove it from the other flow first.
 * **"This flow already has a booking trigger for the event: …"**: Two Booking Event triggers in this flow use the same event for the same calendar. Combine them into one.
 * **"The selected deal pipeline no longer exists."** or **"The selected deal stage (…) does not belong to this pipeline."**: Open the **Deal Stage Changed** card and select a current pipeline and stages.
+* **"The selected ticket pipeline no longer exists."** or **"The selected ticket stage (…) does not belong to this pipeline."**: Open the **Ticket Stage Changed** card and select a current pipeline and stages.
+* **"The ticketing service is unavailable right now. Please try again later."**: Wait a moment and publish again.
+* **Ticket Stage flow didn't start**: Check that the ticket has a contact, that the flow is published and turned on, and that the ticket's pipeline and stage match the trigger.
 * **Keyword not triggering**: Check the match condition. **is** needs the whole message to match. Also check that the flow is turned on, published, and that it isn't outside working hours (see **Away hours** above).
 * **WhatsApp Link not starting the flow**: The customer must send the pre-filled message without changing it.
-* **Deal Stage, Booking Event or Mention button missing**: Deal Stage and Booking Event need the Deals or Bookings module. Mention is only shown on WhatsApp channels.
+* **Deal Stage, Ticket Stage, Booking Event or Mention button missing**: Deal Stage, Ticket Stage and Booking Event need the Deals, Tickets or Bookings module. Mention is only shown on WhatsApp channels.
 * **Webhook not received**: Use POST (not GET), include `contact_number`, and check the URL. Click **Check our logs** on the card to see what Luluchat received.
 
 ## Best practice 💡

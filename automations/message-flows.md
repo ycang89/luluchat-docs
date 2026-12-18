@@ -18,7 +18,7 @@ Message Flows are built using different types of nodes and steps:
 * [**Message Flow Editor**](message-flows-editor.md): Learn how to use the visual flow builder
 * [**Typing Indicator**](typing-indicator.md): Make automated messages feel more natural with typing indicators
 * [**Starting & Complete Steps**](steps/index.md): Configure how customers enter and exit flows
-  * [Trigger](steps/trigger.md): Set up entry points: Keyword, WhatsApp Link, Webhook, App Event (Shopify), Meta Ad, Deal Stage, Booking Event and Mention
+  * [Trigger](steps/trigger.md): Set up entry points: Keyword, WhatsApp Link, Webhook, App Event (Shopify), Meta Ad, Deal Stage, Ticket Stage, Booking Event and Mention
   * [Complete](steps/complete.md): Mark successful flow completion
 * [**Content Nodes**](content-nodes/index.md): Add messaging and interactive experiences
   * [Message](content-nodes/message.md): Send text, media, and quick-reply buttons
@@ -44,7 +44,7 @@ Message Flows are built using different types of nodes and steps:
 A flow you create runs when:
 
 * A contact's message matches the flow's trigger, such as a **Keyword**, a **WhatsApp Link** message or a **Meta Ad**.
-* An outside event starts it, such as an **App Event**, a **Webhook** call, a **Deal Stage** change or a **Booking Event**.
+* An outside event starts it, such as an **App Event**, a **Webhook** call, a **Deal Stage** or **Ticket Stage** change or a **Booking Event**.
 * Another flow sends the contact into it with a **Start Flow** step, or a workflow, broadcast or team member sends it.
 
 It only runs if the flow is published, switched **On**, and your channel is connected.
